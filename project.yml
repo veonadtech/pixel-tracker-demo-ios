@@ -1,0 +1,31 @@
+name: PixelTrackerDemo
+options:
+  bundleIdPrefix: com.veonadtech
+  deploymentTarget:
+    iOS: "14.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+  createIntermediateGroups: true
+
+packages:
+  PixelTracker:
+    path: ../PixelTracker
+
+targets:
+  PixelTrackerDemo:
+    type: application
+    platform: iOS
+    sources:
+      - path: PixelTrackerDemo
+        excludes:
+          - "**/*.md"
+    dependencies:
+      - package: PixelTracker
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.veonadtech.pixeltrackerdemo
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "14.0"
+        INFOPLIST_FILE: PixelTrackerDemo/Info.plist
+        CODE_SIGN_STYLE: Automatic
